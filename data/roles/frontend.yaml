@@ -3,7 +3,7 @@ headline: Frontend Developer
 layout:
   max_pages: 2
   show_summary: true
-  section_order: [summary, experience, projects, education]
+  section_order: [summary, education, experience, projects]
   page_break_before: [projects]
 summary: >-
   Frontend developer and computer science undergraduate building React and TypeScript

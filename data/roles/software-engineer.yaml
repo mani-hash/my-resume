@@ -3,14 +3,14 @@ headline: Software Engineer
 layout:
   max_pages: 2
   show_summary: true
-  section_order: [summary, experience, projects, education]
+  section_order: [summary, education, experience, projects]
   page_break_before: [projects]
 summary: >-
   I am a computer science undergraduate focused on full-stack development and 
   backend engineering, with hands-on experience building distributed systems, 
   event-driven microservices and real-time data processing applications.
 experience:
-  alphintra: [streams, data, inference, scaling, holds, balances, portfolio]
+  alphintra: [streams, data, inference, scaling, holds, portfolio]
   freelance: [engineering, collaboration, delivery]
 projects:
   - title: GridX

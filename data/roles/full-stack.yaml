@@ -3,14 +3,14 @@ headline: Full-Stack Developer
 layout:
   max_pages: 2
   show_summary: true
-  section_order: [summary, experience, projects, education]
+  section_order: [summary, education, experience, projects]
   page_break_before: [projects]
 summary: >-
   Full-stack developer and computer science undergraduate with experience building React
   interfaces and backend services for trading, education and service marketplaces.
   Worked on both the portfolio interface and the distributed strategy engine at Alphintra.
 experience:
-  alphintra: [web, portfolio, streams, inference, scaling, holds, balances]
+  alphintra: [web, portfolio, streams, inference, scaling, holds]
   freelance: [engineering, collaboration, delivery]
 projects:
   - title: GridX
