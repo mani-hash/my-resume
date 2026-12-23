@@ -23,7 +23,8 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-extra fonts-noto-core poppler-utils
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-noto-core poppler-utils
+          kpsewhich pzdr.tfm
           python -m pip install -r requirements.txt
       - name: Validate and build every role
         run: |

@@ -63,7 +63,7 @@ Use Python 3.10 or newer. On Ubuntu or Debian, run the following from the reposi
 
 ```sh
 sudo apt-get update
-sudo apt-get install python3-venv texlive-xetex texlive-latex-extra fonts-noto-core poppler-utils
+sudo apt-get install python3-venv texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-noto-core poppler-utils
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
