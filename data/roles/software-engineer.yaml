@@ -37,4 +37,4 @@ projects:
     bullets:
       - Developed a service marketplace connecting UK homeowners with trade professionals through a matching algorithm and task management workflows.
       - Implemented real-time messaging and chat rooms using Laravel Reverb, with a React and TypeScript frontend integrated through Inertia.js.
-      - Integrated Twilio and automated build and deployment workflows using GitHub Actions.
+      - Integrated Stripe, Twilio and automated build and deployment workflows using GitHub Actions.
