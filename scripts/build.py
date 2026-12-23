@@ -66,7 +66,7 @@ class Project(Model):
     bullets: list[Text] = Field(min_length=1)
 
 
-Section = Literal["summary", "experience", "projects", "education", "skills"]
+Section = Literal["summary", "education", "experience", "projects", "skills"]
 
 
 class Layout(Model):

@@ -23,9 +23,9 @@
           "items": {
             "enum": [
               "summary",
+              "education",
               "experience",
               "projects",
-              "education",
               "skills"
             ],
             "type": "string"
@@ -37,9 +37,9 @@
           "items": {
             "enum": [
               "summary",
+              "education",
               "experience",
               "projects",
-              "education",
               "skills"
             ],
             "type": "string"

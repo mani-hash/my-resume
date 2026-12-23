@@ -91,7 +91,7 @@ class ResumeTests(unittest.TestCase):
     def test_fallback_layout(self):
         role = build.Role(**self.role.model_dump(exclude={"layout", "summary", "skills"}))
         self.assertEqual(role.layout.max_pages, 1)
-        self.assertEqual(role.visible_sections(), ["experience", "projects", "education"])
+        self.assertEqual(role.visible_sections(), ["education", "experience", "projects"])
 
     def test_readme_downloads_match_roles(self):
         readme = (build.ROOT / "README.md").read_text()
