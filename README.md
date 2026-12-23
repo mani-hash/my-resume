@@ -40,14 +40,13 @@ skills: [Kubernetes, Docker, GitHub Actions]
 
 ## Configure a role’s layout
 
-The default layout allows one page. It prints the summary if present, followed by experience, projects, education and optional skills. The [backend role](data/roles/backend.yaml) uses this two-page layout.
+The default layout allows one page. It prints the summary if present, followed by education, experience, projects and optional skills. The [backend role](data/roles/backend.yaml) uses this two-page layout.
 
 ```yaml
 layout:
   max_pages: 2
   show_summary: true
-  show_skills: true
-  section_order: [summary, skills, experience, projects, education]
+  section_order: [summary, education, experience, projects]
   page_break_before: [projects]
 ```
 
