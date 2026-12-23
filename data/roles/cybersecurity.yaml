@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../schemas/role.json
+headline: Entry-Level Cybersecurity
+experience:
+  alphintra: [isolation, holds, balances, credits]
+  freelance: [engineering, delivery]
+projects:
+  - title: GridX
+    detail: Peer-to-peer energy trading · Third-year team project · In development
+    technologies: [Go, TypeScript, Fastify, PostgreSQL, Docker]
+    bullets:
+      - Implemented email verification with one-time codes and added Google sign-in.
+      - Added role checks to restrict which users can trade energy.
+      - Integrated session cookies into the registration flow through the Fastify API gateway.
+      - Tested how the sign-up form handles invalid inputs and duplicate accounts.

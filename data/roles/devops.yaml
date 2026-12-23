@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../../schemas/role.json
+headline: DevOps Engineer
+experience:
+  alphintra: [scaling, gke, isolation, streams]
+  freelance: [engineering, delivery]
+projects:
+  - title: GridX
+    detail: Peer-to-peer energy trading · Third-year team project · In development
+    technologies: [Docker Compose, Kafka, Kafka Connect, MQTT, Mosquitto]
+    bullets:
+      - Automated MQTT connector registration to stream smart meter data into Kafka.
+      - Wrote smoke tests for Kafka and Kafka Connect to verify the local setup.
+      - Configured Kafka and Mosquitto health checks for the Docker Compose environment.
+  - title: TaskGuru.co.uk
+    detail: Service marketplace
+    technologies: [Docker, Laravel, Inertia.js, MariaDB]
+    dates: Oct 2024 - Feb 2025
+    bullets:
+      - Automated builds and deployments with GitHub Actions.

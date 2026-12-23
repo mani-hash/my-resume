@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../schemas/role.json
+headline: Entry-Level Quality Assurance
+experience:
+  alphintra: [holds, balances, credits]
+  freelance: [engineering, collaboration, delivery]
+projects:
+  - title: GridX
+    detail: Peer-to-peer energy trading · Third-year team project · In development
+    technologies: [Playwright, Vitest, TypeScript, C++, Kafka]
+    bullets:
+      - Wrote Playwright end-to-end tests for sign-up and profile registration.
+      - Covered empty forms, password mismatches, duplicate emails and verification steps.
+      - Updated React component tests for smart meter registration and identity verification.
+      - Tested trade ID generation and orders that produce multiple trades in the C++ engine.
+      - Added smoke tests for Kafka and Kafka Connect in the smart meter pipeline.

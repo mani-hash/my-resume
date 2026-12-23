@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../schemas/role.json
+headline: Software Engineer
+layout:
+  max_pages: 2
+  show_summary: true
+  section_order: [summary, experience, projects, education]
+  page_break_before: [projects]
+summary: >-
+  I am a computer science undergraduate focused on full-stack development and 
+  backend engineering, with hands-on experience building distributed systems, 
+  event-driven microservices and real-time data processing applications.
+experience:
+  alphintra: [streams, data, inference, scaling, holds, balances, portfolio]
+  freelance: [engineering, collaboration, delivery]
+projects:
+  - title: GridX
+    detail: Peer-to-peer energy trading · Third-year team project · In development
+    technologies: [Go, Fastify, C++, TypeScript, Tanstack, React, gRPC, Kafka, Redis, MQTT, PostgreSQL, Docker]
+    bullets:
+      - Designed and built the microservice architecture and infrastructure for a peer-to-peer energy trading platform as part of a seven-member team.
+      - Developed CI/CD workflows to automate Protobuf-based SDK generation and publishing for Go, TypeScript and C++, enabling consistent service integration across languages.
+      -  Designed and implemented grid caching, Kafka consumers and multi-zone trading logic in the C++20 matching engine, accounting for grid transfer fees and restricted trading routes.
+      - Co-developed the order microservice in Go, implementing order lifecycle management, energy allocation and transactional outbox-based event publishing to Kafka.
+      - Co-developed the billing and wallet microservice in Go, integrating Stripe for payment processing and implementing asynchronous deposit reconciliation.
+      - Built the authentication service and contributed to architectural planning, technical design reviews and code reviews.
+      - Integrated smart meter registration and telemetry ingestion across Go services, MQTT, Kafka Connect, Kafka and a Node.js-based IoT simulator.
+  - title: Skole.lk
+    detail: Tuition and student meetup platform
+    technologies: [Next.js, Supabase, Fastify, PostgreSQL]
+    bullets:
+      - Co-developed a Next.js and Supabase MVP and migrated the backend to Fastify and PostgreSQL.
+      - Built class management and enrollment workflows, teacher updates, direct messaging and classroom group chat.
+  - title: TaskGuru.co.uk
+    detail: UK service marketplace · Freelance client project
+    technologies: [React, TypeScript, Laravel, Inertia.js, MariaDB]
+    dates: Oct 2024 - Feb 2025
+    bullets:
+      - Developed a service marketplace connecting UK homeowners with trade professionals through a matching algorithm and task management workflows.
+      - Implemented real-time messaging and chat rooms using Laravel Reverb, with a React and TypeScript frontend integrated through Inertia.js.
+      - Integrated Twilio and automated build and deployment workflows using GitHub Actions.

@@ -1,0 +1,187 @@
+{
+  "$defs": {
+    "Layout": {
+      "additionalProperties": false,
+      "properties": {
+        "max_pages": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Max Pages",
+          "type": "integer"
+        },
+        "show_summary": {
+          "default": true,
+          "title": "Show Summary",
+          "type": "boolean"
+        },
+        "show_skills": {
+          "default": true,
+          "title": "Show Skills",
+          "type": "boolean"
+        },
+        "section_order": {
+          "items": {
+            "enum": [
+              "summary",
+              "experience",
+              "projects",
+              "education",
+              "skills"
+            ],
+            "type": "string"
+          },
+          "title": "Section Order",
+          "type": "array"
+        },
+        "page_break_before": {
+          "items": {
+            "enum": [
+              "summary",
+              "experience",
+              "projects",
+              "education",
+              "skills"
+            ],
+            "type": "string"
+          },
+          "title": "Page Break Before",
+          "type": "array"
+        }
+      },
+      "title": "Layout",
+      "type": "object"
+    },
+    "Project": {
+      "additionalProperties": false,
+      "properties": {
+        "technologies": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Technologies",
+          "type": "array"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "dates": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dates"
+        },
+        "bullets": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Bullets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "detail",
+        "bullets"
+      ],
+      "title": "Project",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "layout": {
+      "$ref": "#/$defs/Layout"
+    },
+    "summary": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Summary"
+    },
+    "headline": {
+      "minLength": 1,
+      "title": "Headline",
+      "type": "string"
+    },
+    "experience": {
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z][a-z0-9-]*$": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "title": "Experience",
+      "type": "object"
+    },
+    "projects": {
+      "items": {
+        "$ref": "#/$defs/Project"
+      },
+      "minItems": 1,
+      "title": "Projects",
+      "type": "array"
+    },
+    "skills": {
+      "anyOf": [
+        {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "additionalProperties": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "type": "object"
+        }
+      ],
+      "title": "Skills"
+    }
+  },
+  "required": [
+    "headline",
+    "experience",
+    "projects"
+  ],
+  "title": "Role",
+  "type": "object"
+}
