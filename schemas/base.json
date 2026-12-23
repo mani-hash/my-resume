@@ -1,0 +1,166 @@
+{
+  "$defs": {
+    "Contact": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "location": {
+          "minLength": 1,
+          "title": "Location",
+          "type": "string"
+        },
+        "email": {
+          "pattern": "^[\\w.+-]+@[\\w.-]+\\.[A-Za-z]+$",
+          "title": "Email",
+          "type": "string"
+        },
+        "phone": {
+          "pattern": "^\\+[0-9][0-9 ()-]+$",
+          "title": "Phone",
+          "type": "string"
+        },
+        "linkedin": {
+          "pattern": "^https://[a-zA-Z0-9./_-]+$",
+          "title": "Linkedin",
+          "type": "string"
+        },
+        "github": {
+          "pattern": "^https://[a-zA-Z0-9./_-]+$",
+          "title": "Github",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "location",
+        "email",
+        "phone",
+        "linkedin",
+        "github"
+      ],
+      "title": "Contact",
+      "type": "object"
+    },
+    "Education": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "dates": {
+          "minLength": 1,
+          "title": "Dates",
+          "type": "string"
+        },
+        "gpa": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gpa"
+        }
+      },
+      "required": [
+        "title",
+        "detail",
+        "dates"
+      ],
+      "title": "Education",
+      "type": "object"
+    },
+    "Work": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        },
+        "dates": {
+          "minLength": 1,
+          "title": "Dates",
+          "type": "string"
+        },
+        "technologies": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Technologies",
+          "type": "array"
+        },
+        "bullets": {
+          "minProperties": 1,
+          "patternProperties": {
+            "^[a-z][a-z0-9-]*$": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "title": "Bullets",
+          "type": "object"
+        }
+      },
+      "required": [
+        "title",
+        "detail",
+        "dates",
+        "bullets"
+      ],
+      "title": "Work",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contact": {
+      "$ref": "#/$defs/Contact"
+    },
+    "experience": {
+      "patternProperties": {
+        "^[a-z][a-z0-9-]*$": {
+          "$ref": "#/$defs/Work"
+        }
+      },
+      "title": "Experience",
+      "type": "object"
+    },
+    "education": {
+      "items": {
+        "$ref": "#/$defs/Education"
+      },
+      "minItems": 1,
+      "title": "Education",
+      "type": "array"
+    }
+  },
+  "required": [
+    "contact",
+    "experience",
+    "education"
+  ],
+  "title": "Base",
+  "type": "object"
+}

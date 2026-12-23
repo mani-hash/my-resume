@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=../schemas/base.json
+contact:
+  name: Manimehalan Thiyagarajan
+  location: Sri Lanka (UTC+5:30)
+  email: manimehalan400@gmail.com
+  phone: "+94 77 905 4195"
+  linkedin: https://www.linkedin.com/in/manimehalan/
+  github: https://github.com/mani-hash
+
+experience:
+  alphintra:
+    title: Software Engineer Intern
+    detail: Alphintra · Cipherlux trading platform · Part-time, remote
+    technologies: [Python, FastAPI, Fastify, Next.js, WebSockets, Redis, PostgreSQL, gRPC, Kubernetes, Google Cloud]
+    dates: Nov 2025 - Aug 2026
+    bullets:
+      streams: Engineered a real-time market data service for an AI trading platform, normalizing spot and futures OHLCV data from Binance, KuCoin, Bybit, and Bitget across 16 timeframes using WebSockets and Redis.
+      data: Implemented historical snapshot initialization with 200 candles, higher-timeframe candle aggregation, and synthetic candle generation for zero-trade intervals to ensure continuous, consistent data for the inference engine.
+      inference: Helped build the inference engine that runs user-defined trading strategies against the market data each user selects.
+      scaling: Implemented consistent hashing to distribute strategy execution across Kubernetes pods as the cluster scaled up or down.
+      holds: Fixed race conditions in the trading engine's reserve and hold logic when concurrent requests competed for the same funds.
+      balances: Reconciled transaction state across Redis and PostgreSQL to resolve discrepancies between available balances and funds on hold.
+      credits: Added validation to prevent concurrent credit transactions from producing inconsistent balances and ledger entries.
+      isolation: Built a Google Cloud sandbox to isolate third-party trading strategies during execution.
+      gke: Ran containerized market data and strategy services on Google Kubernetes Engine (GKE).
+      web: Built responsive Next.js components for the Cipherlux website and trading platform.
+      portfolio: Developed portfolio pages that let users monitor holdings and manage their in-app credits.
+  freelance:
+    title: Full-Stack Web Developer
+    detail: Self-employed · Part-time, remote
+    technologies: [React, TypeScript, PHP, Laravel, REST, MariaDB, Git, GitHub Actions]
+    dates: Jul 2024 - Feb 2025
+    bullets:
+        delivery: Developed and delivered full-stack web applications for multiple clients, managing the development lifecycle from requirements gathering to deployment.
+        engineering: Designed database schemas, developed laravel backend APIs and built responsive React user interfaces tailored to client requirements.
+        collaboration: Worked directly with clients to define technical requirements, prioritize features and refine functionality through iterative feedback.
+
+education:
+  - title: BSc in Computer Science
+    detail: University of Colombo School of Computing, Sri Lanka
+    dates: May 2024 - Present

@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../schemas/role.json
+headline: Frontend Developer
+layout:
+  max_pages: 2
+  show_summary: true
+  section_order: [summary, education, experience, projects]
+  page_break_before: [projects]
+summary: >-
+  Frontend developer and computer science undergraduate building React and TypeScript
+  applications for trading, education and online marketplaces. Experience includes responsive
+  portfolio views, multi-step registration and end-to-end testing with Playwright.
+experience:
+  alphintra: [web, portfolio, streams, inference, scaling, credits]
+  freelance: [engineering, collaboration, delivery]
+projects:
+  - title: GridX
+    detail: Peer-to-peer energy trading · Third-year team project · In development
+    technologies: [React, TypeScript, TanStack Start, shadcn/ui, Playwright, Vitest, React Testing Library]
+    bullets:
+      - Developed React components for a platform where local producers and buyers trade surplus electricity. Used TanStack Start and TypeScript for the web app.
+      - Built reusable password and file inputs and applied shared design tokens to buttons, cards, tabs and badges with shadcn/ui.
+      - Organized dashboard, trading and wallet data into feature-specific hooks and separated data access from page components.
+      - Connected the registration flow to the Fastify gateway so the client could start a session and store the new user’s profile after sign-up.
+      - Wrote Playwright tests for empty forms, password mismatches, duplicate emails and successful registration through email verification.
+      - Updated component tests for identity verification and smart meter registration.
+  - title: Skole.lk
+    detail: Tuition and student meetup platform
+    technologies: [Next.js, Supabase, Fastify, PostgreSQL]
+    bullets:
+      - Co-built a Next.js app with a classmate. Teachers register, manage classes and publish updates while students sign up and enroll.
+      - Developed direct messaging between teachers and students and group conversations for each classroom.
+  - title: TaskGuru.co.uk
+    detail: Service marketplace
+    technologies: [React, TypeScript, Inertia.js, Laravel, MariaDB, Docker]
+    dates: Oct 2024 - Feb 2025
+    bullets:
+      - Built a React and TypeScript single-page application with Inertia.js and Laravel.
+      - Implemented real-time conversations with Laravel Reverb and integrated Twilio.

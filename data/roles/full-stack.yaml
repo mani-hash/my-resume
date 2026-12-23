@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../schemas/role.json
+headline: Full-Stack Developer
+layout:
+  max_pages: 2
+  show_summary: true
+  section_order: [summary, education, experience, projects]
+  page_break_before: [projects]
+summary: >-
+  Full-stack developer and computer science undergraduate with experience building React
+  interfaces and backend services for trading, education and service marketplaces.
+  Worked on both the portfolio interface and the distributed strategy engine at Alphintra.
+experience:
+  alphintra: [web, portfolio, streams, inference, scaling, holds]
+  freelance: [engineering, collaboration, delivery]
+projects:
+  - title: GridX
+    detail: Peer-to-peer energy trading · Third-year team project · In development
+    technologies: [React, TypeScript, TanStack Start, Fastify, Go, gRPC, Kafka, Docker, Playwright, Vitest]
+    bullets:
+      - Integrated registration across the React client, Fastify gateway and authentication service so new users could start a session as part of sign-up.
+      - Implemented Google sign-in and email verification with one-time codes. Added role checks to the Go service that processes energy orders.
+      - Built reusable React inputs for passwords and file uploads and used shared components across profile and registration screens.
+      - Wrote Playwright tests covering form validation, duplicate email addresses and the transition from registration to email verification.
+      - Built gRPC endpoints for placing and cancelling energy orders and synchronized PostgreSQL order records with Kafka events from the matching engine.
+  - title: Skole.lk
+    detail: Tuition and student meetup platform
+    technologies: [Next.js, Supabase, Fastify, PostgreSQL]
+    bullets:
+      - Built a Next.js and Supabase MVP with a classmate, then migrated the backend to Fastify and PostgreSQL.
+      - Developed separate registration and class workflows for teachers and students. Teachers manage classes and publish updates while students enroll.
+      - Added private teacher-student messages and a group conversation for each classroom.
+  - title: TaskGuru.co.uk
+    detail: Service marketplace
+    technologies: [React, TypeScript, Inertia.js, Laravel, MariaDB]
+    dates: Oct 2024 - Feb 2025
+    bullets:
+      - Connected React and TypeScript pages to Laravel with Inertia.js and built marketplace APIs with Eloquent ORM.
+      - Integrated Twilio, implemented real-time chat with Laravel Reverb and automated deployments with GitHub Actions.

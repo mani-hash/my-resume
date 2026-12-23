@@ -1,32 +1,61 @@
-name: Compile and Publish CV
+name: Build and publish resumes
 
 on:
+  pull_request:
   push:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  build-latex:
-    runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-24.04
     steps:
-      - name: Set up Git repository
-        uses: actions/checkout@v4
-
-      - name: Compile LaTeX document
-        uses: xu-cheng/latex-action@v3
+      - uses: actions/checkout@v4
         with:
-          root_file: Manimehalan_CV.tex
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-noto-core poppler-utils
+          kpsewhich pzdr.tfm
+          python -m pip install -r requirements.txt
+      - name: Validate and build every role
+        run: |
+          python -m unittest discover -s tests
+          python scripts/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resumes
+          path: dist/Manimehalan_*.pdf
+          if-no-files-found: error
 
-      - name: Update Latest Release
-        uses: andelf/nightly-release@main
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency: publish-resumes
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: resumes
+          path: dist
+      - name: Publish PDFs to the latest release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: latest
-          name: 'Latest CV Build'
-          body: 'Automated build of my latest CV from the main branch.'
-          files: |
-            Manimehalan_CV.pdf
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view latest > /dev/null 2>&1; then
+            gh release upload latest dist/*.pdf --clobber
+          else
+            gh release create latest dist/*.pdf --target "$GITHUB_SHA" \
+              --title "Latest resumes" --notes "Role-specific resumes generated from main."
+          fi
